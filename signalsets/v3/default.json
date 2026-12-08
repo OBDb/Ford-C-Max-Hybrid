@@ -6,6 +6,10 @@
     { "hdr": "7E6", "type": "hybridControl" }
   ],
   "commands": [
+{ "hdr": "726", "dbg": true, "cmd": {"22": "412A"}, "freq": 1,
+  "signals": [
+    {"id": "CMAXH_DRIVER_WINDOW", "path": "Windows", "fmt": { "len": 16, "max": 65535, "unit": "percent" }, "name": "Driver window"}
+  ]},
 { "hdr": "726", "rax": "72E", "cmd": {"22": "280B"}, "freq": 5, "dbgfilter": { "from": 2014 },
   "signals": [
     {"id": "CMAXH_TYRE_T", "path": "Tires", "fmt": {"bix": 48, "len": 8, "max": 215, "min": -40, "add": -40, "nullmax": 215, "unit": "celsius" }, "name": "Tire temperature"}
@@ -141,6 +145,14 @@
   "signals": [
     {"id": "CMAXH_DCDC_ENABLED", "path": "Battery", "fmt": { "len": 8, "max": 1, "unit": "offon" }, "name": "DC-DC converter"}
   ]},
+{ "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "2034"}, "freq": 1,
+  "signals": [
+    {"id": "CMAXH_BRK_HYD_KPA", "path": "Brakes", "fmt": { "len": 16, "max": 30000, "mul": 333, "div": 10, "unit": "kilopascal" }, "name": "Brake fluid line hydraulic pressure"}
+  ]},
+{ "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "2823"}, "freq": 1,
+  "signals": [
+    {"id": "CMAXH_BRK_PDL_PCT", "path": "Brakes", "fmt": { "len": 16, "max": 100, "min": -10, "div": 100, "sign": true, "unit": "percent" }, "name": "Brake pedal position"}
+  ]},
 { "hdr": "760", "rax": "768", "cmd": {"22": "2B00"}, "freq": 3, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
     {"id": "CMAXH_PARKING_BRAKE", "path": "Control", "fmt": { "len": 1, "max": 1, "unit": "offon" }, "name": "Parking brake state"}
@@ -184,6 +196,10 @@
 { "hdr": "760", "rax": "768", "cmd": {"22": "DD01"}, "freq": 5, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
     {"id": "CMAXH_ABS_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "nullmax": 16777215, "unit": "kilometers" }, "name": "Odometer, brake module", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "760", "rax": "768", "dbg": true, "cmd": {"22": "F40D"}, "freq": 2,
+  "signals": [
+    {"id": "CMAXH_VSS_760", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed"}
   ]},
 { "hdr": "7C7", "rax": "7CF", "cmd": {"22": "99AB"}, "freq": 5, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
@@ -344,6 +360,10 @@
   "signals": [
     {"id": "CMAXH_GRILL_SHUT_DC", "path": "Engine", "fmt": { "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Grill shutter duty cycle"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0914"}, "freq": 1,
+  "signals": [
+    {"id": "CMAXH_APP1_V", "path": "Control", "fmt": { "len": 16, "max": 5, "div": 1024, "unit": "volts" }, "name": "Accelerator pedal position sensor 1 voltage"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "091A"}, "freq": 0.25, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
     {"id": "CMAXH_ETC_ANG_DES", "path": "Engine", "fmt": { "len": 16, "max": 127.99, "div": 512, "unit": "degrees" }, "name": "Throttle angle, desired"}
@@ -425,6 +445,10 @@
   "signals": [
     {"id": "CMAXH_AC_P_SENS_V", "path": "Climate", "fmt": { "len": 16, "max": 5, "div": 1024, "sign": true, "unit": "volts" }, "name": "A/C compressor pressure sensor voltage"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "9859"}, "freq": 2,
+  "signals": [
+    {"id": "CMAXH_PTC_HTR_DUTY", "path": "Climate", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "Cabin PTC heater output control"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "D137"}, "freq": 3600, "dbgfilter": { "from": 2014 },
   "signals": [
     {"id": "CMAXH_DTC_CNT", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "DTC counter"}
@@ -432,6 +456,10 @@
 { "hdr": "7E0", "rax": "7E8", "fcm1": true, "cmd": {"22": "DD01"}, "freq": 30, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
     {"id": "CMAXH_ODO_7E0", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "DD05"}, "freq": 10,
+  "signals": [
+    {"id": "CMAXH_EXT_TEMP", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Exterior ambient temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "F404"}, "freq": 1, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
@@ -561,6 +589,10 @@
   "signals": [
     {"id": "CMAXH_CONTACTOR_V_NEGATIVE", "path": "Battery", "fmt": { "len": 16, "max": 655.34, "div": 100, "nullmax": 655.34, "unit": "volts" }, "name": "Contactor voltage negative"}
   ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "4807"}, "freq": 5,
+  "signals": [
+    {"id": "CMAXH_CONTACTOR_V_TOT", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "volts" }, "name": "Contactor voltage total"}
+  ]},
 { "hdr": "7E4", "rax": "7EC", "cmd": {"22": "4808"}, "freq": 5, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
     {"id": "CMAXH_T_RANGE_MAX", "path": "Battery", "fmt": {           "len": 8, "max": 205, "min": -50, "add": -50, "nullmax": 205, "unit": "celsius" }, "name": "Temperature range, maximum"},
@@ -619,6 +651,11 @@
 { "hdr": "7E4", "rax": "7EC", "cmd": {"22": "4846"}, "freq": 5, "dbgfilter": { "years": [2014, 2015, 2016], "from": 2018 },
   "signals": [
     {"id": "CMAXH_BAT_CLT_INLET_T", "path": "Battery", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "HV battery coolant inlet temperature"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "4849"}, "freq": 5,
+  "signals": [
+    {"id": "CMAXH_LPACK_COOL_IN_T",  "path": "Battery", "fmt": {          "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Lower pack coolant inlet temp"},
+    {"id": "CMAXH_LPACK_COOL_OUT_T", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Lower pack coolant outlet temp"}
   ]},
 { "hdr": "7E4", "rax": "7EC", "cmd": {"22": "4852"}, "freq": 1, "dbgfilter": { "from": 2014 },
   "signals": [
